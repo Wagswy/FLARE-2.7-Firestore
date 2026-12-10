@@ -1,0 +1,52 @@
+name: Unpack & Build FLARE APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack ZIP if present
+        run: |
+          if [ -f "FLARE-2.7-Firestore.zip" ]; then
+            unzip -o FLARE-2.7-Firestore.zip
+            rm -rf FLARE-2.7-Firestore/.github
+            cp -r FLARE-2.7-Firestore/. .
+            rm -rf FLARE-2.7-Firestore FLARE-2.7-Firestore.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Unpack FLARE 2.7 Firestore project"
+            git push
+          fi
+
+  build:
+    needs: unpack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build Debug APK
+        if: hashFiles('app/build.gradle') != ''
+        run: gradle assembleDebug
+      - name: Upload FLARE APK
+        if: hashFiles('app/build/outputs/apk/debug/app-debug.apk') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: FLARE-2.7-Firestore-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
