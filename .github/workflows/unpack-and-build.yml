@@ -15,17 +15,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack ZIP if present
         run: |
-          if [ -f "FLARE-2.7-Firestore.zip" ]; then
-            unzip -o FLARE-2.7-Firestore.zip
+          shopt -s nullglob
+          for z in *.zip; do
+            unzip -o "$z"
             rm -rf FLARE-2.7-Firestore/.github
             cp -r FLARE-2.7-Firestore/. .
-            rm -rf FLARE-2.7-Firestore FLARE-2.7-Firestore.zip
+            rm -rf FLARE-2.7-Firestore "$z"
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add -A
             git commit -m "Unpack FLARE 2.7 Firestore project"
             git push
-          fi
+          done
 
   build:
     needs: unpack
