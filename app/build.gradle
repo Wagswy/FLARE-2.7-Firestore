@@ -17,8 +17,8 @@ android {
         // REPLACE THESE TWO VALUES WITH YOUR FREE FIREBASE PROJECT DETAILS
         // Find them in Firebase Console -> Project Settings -> General
         // =====================================================================
-        buildConfigField "String", "FIREBASE_PROJECT_ID", "\"YOUR_FIREBASE_PROJECT_ID\""
-        buildConfigField "String", "FIREBASE_API_KEY", "\"YOUR_FIREBASE_WEB_API_KEY\""
+        buildConfigField "String", "FIREBASE_PROJECT_ID", "\"flarev2-62213\""
+        buildConfigField "String", "FIREBASE_API_KEY", "\"AIzaSyCfniU5YNuCLtjjllAGo_iMUv4Q1jQiweU\""
     }
 
     buildFeatures {
