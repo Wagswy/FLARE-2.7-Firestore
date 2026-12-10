@@ -414,7 +414,7 @@ document.getElementById("btnSavePolicy").addEventListener("click", async () => {
   if (pin) {
     const salt = Math.random().toString(36).slice(2, 10);
     payload.pin_salt = salt;
-    payload.pin_sha = await sha256(salt + ":" + pin);
+    payload.pin_sha = await sha256(salt + pin);
     document.getElementById("polPin").value = "";
   }
   await setDoc(doc(db, "config", "global"), payload, { merge: true });
